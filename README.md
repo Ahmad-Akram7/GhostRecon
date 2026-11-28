@@ -1,163 +1,102 @@
-<div align="center">
+# GhostRecon
 
-<img src="ghostrecon-preview.png" alt="GhostRecon Banner" width="100%" />
+GhostRecon is a small Python command-line wrapper for Nmap. It presents a menu of common host-discovery and network-scanning commands, runs the selected command, and saves the output.
 
-# 👻 GhostRecon
+Use it only on systems and networks you own or are explicitly authorised to assess. A menu-driven interface does not make a scan passive or harmless: scans can trigger monitoring alerts, affect fragile systems, or violate an organisation's rules.
 
-**Automated Nmap scanning toolkit for ethical hacking, penetration testing, and network reconnaissance.**
+## What is included
 
-[![Python](https://img.shields.io/badge/Python-3.6+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-00ffe7?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20WSL-0af?style=flat-square)]()
-[![Stars](https://img.shields.io/github/stars/Ahmad-Akram7/GhostRecon?style=flat-square&color=ffd700)](https://github.com/Ahmad-Akram7/GhostRecon/stargazers)
-[![GitHub Pages](https://img.shields.io/badge/Docs-GitHub%20Pages-ff3c5a?style=flat-square&logo=github)](https://ahmad-akram7.github.io/GhostRecon)
+The repository contains two scripts:
 
-[🌐 **Live Docs**](https://ahmad-akram7.github.io/GhostRecon) · [📋 Report Bug](https://github.com/Ahmad-Akram7/GhostRecon/issues) · [✨ Request Feature](https://github.com/Ahmad-Akram7/GhostRecon/issues)
+| Script | Menu options | Output behaviour |
+|---|---:|---|
+| `GhostRecon.py` | 6 | Saves reports in a local `results/` directory |
+| `nmapscanner.py` | 12 | Saves timestamped text reports in the current working directory |
 
-</div>
+The menus cover host discovery, TCP SYN and connect scans, UDP scans, service-version detection, OS detection, aggressive detection, traceroute, and common-port scanning. The exact Nmap arguments are defined in each script.
 
----
+The project uses Python's standard library; Nmap itself is a separate system dependency.
 
-## What is GhostRecon?
+## Requirements
 
-GhostRecon is a Python wrapper around [Nmap](https://nmap.org) that gives you a clean, interactive CLI to run the most important network scans — without memorizing a single flag.
+- Python 3
+- Nmap installed and available on your `PATH`
+- Permission to scan the target
+- Administrator/root privileges for some scan types, depending on the operating system and Nmap options
 
-**Built for:** CTF players, bug bounty beginners, security students, sysadmins, and pentesters who want speed over syntax.
+## Run
 
----
-
-## ✨ Features
-
-- **12 scan types** across two scripts — from ping sweeps to full aggressive fingerprinting
-- **Interactive menus** — no Nmap flags required
-- **Smart input validation** — rejects malformed IPs/domains before wasting a scan
-- **Auto-saves results** to timestamped `.txt` files in `results/`
-- **Zero Python dependencies** — uses only the standard library
-- **Cross-platform** — Linux, macOS, and Windows (via WSL)
-
----
-
-## 🗂️ Project Structure
-
-```
-GhostRecon/
-├── GhostRecon.py       # Basic interactive scanner (6 scan types)
-├── nmapscanner.py      # Advanced scanner (12 scan types, timestamped output)
-├── requirements.txt    # No dependencies — stdlib only
-├── results/            # Scan output files (auto-created)
-└── docs/               # GitHub Pages site
-```
-
----
-
-## 🚀 Quick Start
-
-### 1 — Install Nmap
-
-```bash
-# Debian / Ubuntu
-sudo apt update && sudo apt install nmap
-
-# macOS
-brew install nmap
-
-# Windows — https://nmap.org/download.html
-```
-
-### 2 — Clone & run
+Clone the repository:
 
 ```bash
 git clone https://github.com/Ahmad-Akram7/GhostRecon.git
 cd GhostRecon
+```
 
-# Basic scanner
+Run either interface:
+
+```bash
 python GhostRecon.py
+```
 
-# Advanced scanner (recommended)
+Or:
+
+```bash
 python nmapscanner.py
 ```
 
-> **Note:** Some scan types (SYN, OS detection) require root/admin privileges.
-> Run with `sudo python nmapscanner.py` on Linux/macOS.
+Install Nmap separately if it is not already available:
 
----
+- Debian/Ubuntu: `sudo apt install nmap`
+- macOS with Homebrew: `brew install nmap`
+- Windows: install Nmap from the [official download page](https://nmap.org/download.html). Run the Python scripts in an environment where the `nmap` executable is on `PATH`.
 
-## 🔍 Scan Types
+Some scan types may need elevated privileges. Only elevate the process when you understand why the selected scan requires it.
 
-### GhostRecon.py — Basic (6 types)
+## Scan options
 
-| Scan | Nmap Flag | Description |
-|------|-----------|-------------|
-| Ping Sweep | `-sn` | Check if host is alive |
-| SYN Scan | `-sS` | Stealth half-open scan |
-| UDP Scan | `-sU` | Discover open UDP ports |
-| Version Detection | `-sV` | Fingerprint service versions |
-| OS Detection | `-O` | Remote OS fingerprinting |
-| Aggressive | `-A` | All-in-one: OS + version + scripts + traceroute |
+The advanced script offers the following choices:
 
-### nmapscanner.py — Advanced (12 types)
+| Option | Nmap arguments | Purpose |
+|---|---|---|
+| Ping | `-sn` | Host discovery without a port scan |
+| SYN | `-sS` | TCP SYN scan |
+| UDP | `-sU` | UDP port scan |
+| Version | `-sV` | Service/version detection |
+| OS | `-O` | OS fingerprinting |
+| Aggressive | `-A` | Enables several detection and script features |
+| Stealth label | `-sS -Pn` | SYN scan while skipping host discovery |
+| Full TCP | `-sT` | TCP connect scan |
+| Slow timing | `-sS -T2 -Pn` | Uses a slower timing template; it does not guarantee evasion |
+| No ping | `-Pn` | Treats hosts as online and skips host discovery |
+| Traceroute | `--traceroute` | Attempts to trace the route to the target |
+| Top ports | `--top-ports 100` | Scans Nmap's 100 most common ports |
 
-| Scan | Flag(s) | Description | Type |
-|------|---------|-------------|------|
-| Ping | `-sn` | Host alive check | Recon |
-| SYN | `-sS` | Stealth half-open | Stealth |
-| UDP | `-sU` | UDP service discovery | Recon |
-| Version | `-sV` | Service version detection | Enum |
-| OS | `-O` | OS fingerprinting | Enum |
-| Aggressive | `-A` | Full combo scan | Aggressive |
-| Stealth | `-sS -Pn` | SYN scan, skips ping | Stealth |
-| Full TCP | `-sT` | Full connect scan, no root needed | Recon |
-| Slow | `-sS -T2 -Pn` | Low-speed to evade IDS/IPS | Evasion |
-| No Ping | `-Pn` | Skip host discovery | Stealth |
-| Traceroute | `--traceroute` | Map network path to target | Recon |
-| Top Ports | `--top-ports 100` | Scan 100 most common ports | Recon |
+The basic script provides a smaller six-option menu. Review the script before running a scan if you need to know the exact command that will be executed.
 
----
+## Input and output notes
 
-## 📂 Output
+The current target check is a lightweight format check, not a complete IP-address or domain validation system. Nmap performs its own target resolution and may reject values that pass the script's check.
 
-Scan results are automatically saved to `results/` with timestamps:
+The advanced script writes output files to the directory from which it is launched. The basic script creates and uses `results/`. Keep scan reports private: they can contain hostnames, addresses, open ports, service banners, and other network details.
 
-```
-results/
-└── scan_20250614_154201.txt
-```
+## Known limitations
 
-Each file contains the full Nmap output for that target and scan type.
+- The scripts are menu-driven wrappers, not a replacement for understanding Nmap or interpreting its results.
+- Target validation is basic and should be strengthened before treating the tool as robust input validation.
+- Port input is passed to Nmap; the scripts do not provide a comprehensive port-expression validator.
+- The scripts do not implement scan scheduling, structured JSON/CSV reports, authentication, or a graphical interface.
+- No claim of IDS/IPS evasion, stealth, or safe operation on production systems is made.
+- The repository has not been presented as an independently security-audited tool.
 
----
+## Responsible use
 
-## ⚠️ Legal Disclaimer
+Scan only assets for which you have explicit authorisation and an agreed scope. Confirm permitted targets, ports, timing, and testing windows before starting. Avoid aggressive or high-volume scans against production systems unless the system owner has approved them.
 
-> GhostRecon is intended for **authorized testing only**.  
-> Only scan networks and hosts you own or have explicit written permission to test.  
-> Unauthorized scanning may violate laws in your country. The author assumes no liability for misuse.
+## Contributing
 
----
+Bug reports and focused pull requests are welcome. Useful improvements include stronger target and port validation, consistent output paths, automated tests using mocked Nmap calls, and structured report export.
 
-## 🤝 Contributing
+## License
 
-Contributions are welcome! Here's how:
-
-1. Fork the repo
-2. Create a feature branch: `git checkout -b feature/new-scan-type`
-3. Commit your changes: `git commit -m "feat: add new scan type"`
-4. Push and open a Pull Request
-
-Ideas for contributions: additional scan types, a GUI frontend, export to JSON/CSV, Shodan integration.
-
----
-
-## 📄 License
-
-Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
-
----
-
-<div align="center">
-
-Built by [Ahmad Akram](https://github.com/Ahmad-Akram7) · [LinkedIn](https://linkedin.com/in/ahmadd-akram)
-
-⭐ Star the repo if it helped you!
-
-</div>
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
