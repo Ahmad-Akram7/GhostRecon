@@ -2,10 +2,7 @@ import subprocess
 import re
 from datetime import datetime
 
-def is_valid_ip_or_domain(target):
-    ip_pattern = r'^(\d{1,3}\.){3}\d{1,3}$'
-    domain_pattern = r'^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
-    return re.match(ip_pattern, target) or re.match(domain_pattern, target)
+from target_validation import is_valid_ip_or_domain
 
 def run_nmap_scan(target, scan_name, command, ports=None):
     cmd = command.copy()
