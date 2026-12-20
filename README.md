@@ -76,14 +76,14 @@ The basic script provides a smaller six-option menu. Review the script before ru
 
 ## Input and output notes
 
-The current target check is a lightweight format check, not a complete IP-address or domain validation system. Nmap performs its own target resolution and may reject values that pass the script's check.
+The target prompt accepts validated IPv4 addresses and DNS-style domain names. It rejects out-of-range IPv4 octets and malformed DNS labels before invoking Nmap. IPv6 addresses and CIDR ranges are not currently accepted by the prompt.
 
 The advanced script writes output files to the directory from which it is launched. The basic script creates and uses `results/`. Keep scan reports private: they can contain hostnames, addresses, open ports, service banners, and other network details.
 
 ## Known limitations
 
 - The scripts are menu-driven wrappers, not a replacement for understanding Nmap or interpreting its results.
-- Target validation is basic and should be strengthened before treating the tool as robust input validation.
+- Target validation covers IPv4 addresses and DNS-style domain syntax; it does not resolve DNS names or validate whether a target is reachable.
 - Port input is passed to Nmap; the scripts do not provide a comprehensive port-expression validator.
 - The scripts do not implement scan scheduling, structured JSON/CSV reports, authentication, or a graphical interface.
 - No claim of IDS/IPS evasion, stealth, or safe operation on production systems is made.
